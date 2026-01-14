@@ -1,163 +1,129 @@
-# ego-network-echo-chamber-risk-analysis
-Ego Network Echo Chamber Risk Analysis
-📌 Overview
+# Ego Network Echo Chamber Risk Analysis
 
-This project presents a unified semantic–structural framework for analyzing echo chamber risk at the ego-network level in social media platforms.
-The framework integrates natural language processing, graph analytics, and unsupervised learning to quantify how users are exposed to homogeneous versus diverse information environments.
+## 📌 Overview
+This project presents a **unified semantic–structural framework** for analyzing **echo chamber risk at the ego-network level** in social media platforms. The framework integrates **natural language processing, graph analytics, and unsupervised learning** to quantify how users are exposed to homogeneous versus diverse information environments.
 
-The same algorithmic pipeline is evaluated independently on Facebook and Twitter ego network datasets, ensuring methodological consistency while respecting platform-specific graph constraints.
+The **same algorithmic pipeline** is evaluated **independently** on **Facebook and Twitter ego network datasets**, ensuring methodological consistency while respecting platform-specific graph constraints.
 
-🎯 Problem Statement
+---
 
-Echo chambers arise when users are repeatedly exposed to information that reinforces their existing beliefs, limiting exposure to diverse viewpoints.
-Most existing approaches rely primarily on network structure and overlook semantic alignment of user interests.
+## 🎯 Problem Statement
+Echo chambers arise when users are repeatedly exposed to information that reinforces their existing beliefs, limiting exposure to diverse viewpoints. Most existing approaches rely primarily on network structure and overlook the **semantic alignment of user interests**.
 
 This project addresses that gap by combining:
+- Semantic similarity of user interests  
+- Community structure of ego networks  
+- Behavioral metrics that quantify echo chamber risk  
 
-Semantic similarity of user interests
+---
+
+## 🚀 Key Contributions
+- Designed a **reusable ego-network analysis pipeline** applicable across social platforms  
+- Integrated **SBERT embeddings** with **Leiden community detection**  
+- Proposed **Escape Potential (Echo Breaker Score)** to quantify semantic exposure to diverse communities  
+- Identified **behavioral user types** using unsupervised clustering  
+- Evaluated the framework consistently on **Facebook and Twitter datasets**  
 
-Community structure of ego networks
+---
 
-Behavioral metrics that quantify echo chamber risk
+## 🧠 Methodology (Unified Framework)
 
-🚀 Key Contributions
+The following pipeline is **identical for all datasets**:
 
-Designed a reusable ego-network analysis pipeline applicable across social platforms
+### 1️⃣ Feature Processing
+- Binary user features converted into textual representations  
+- Semantic embeddings generated using **Sentence-BERT (all-MiniLM-L6-v2)**  
 
-Integrated SBERT embeddings with Leiden community detection
+### 2️⃣ Ego–Alter Semantic Similarity
+- Cosine similarity between ego and alter embeddings  
+- Measures semantic alignment of direct connections  
 
-Proposed Escape Potential (Echo Breaker Score) to quantify semantic exposure to diverse communities
+### 3️⃣ Ego Network Construction
+- Ego–alter graphs built using **NetworkX**  
+- Converted to **iGraph** format for efficient community detection  
 
-Identified behavioral user types using unsupervised clustering
+### 4️⃣ Community Detection
+- **Leiden algorithm** applied on undirected graph representations  
+- Identifies structural communities within ego networks  
 
-Evaluated the framework consistently on Facebook and Twitter datasets
+### 5️⃣ Community Centroid Embeddings
+- SBERT embeddings averaged per community  
+- Represents the collective semantic profile of each community  
 
-🧠 Methodology (Unified Framework)
+### 6️⃣ Escape Potential (Echo Breaker Score)
+- Measures ego’s semantic similarity to **external communities**  
+- Quantifies real exposure to diverse viewpoints  
 
-The following pipeline is identical for all datasets:
+### 7️⃣ Normalization & Outlier Handling
+- Z-score normalization using **StandardScaler**  
+- Optional **IQR filtering** for robustness  
 
-1️⃣ Feature Processing
+### 8️⃣ Behavioral Clustering
+- **KMeans clustering** used as the primary clustering method  
+- **PCA** applied for visualization  
+- **Silhouette score** used for validation  
 
-Binary user features converted into textual representations
+---
 
-Semantic embeddings generated using Sentence-BERT (all-MiniLM-L6-v2)
+## 📊 Behavioral Metrics
+- Ego–Alter Similarity  
+- Number of Communities  
+- Primary Community Size  
+- Inter-Community Semantic Similarity  
+- Escape Potential (Echo Breaker Score)  
 
-2️⃣ Ego–Alter Semantic Similarity
+---
 
-Cosine similarity between ego and alter embeddings
+## 🧪 Algorithm Comparison
+- **DBSCAN** was evaluated as an alternative clustering method  
+- It labeled most egos as noise and formed a single dominant cluster  
+- **KMeans** was selected due to:
+  - Stable cluster formation  
+  - Clear interpretability  
+  - Better alignment with behavioral analysis goals  
 
-Measures semantic alignment of direct connections
+---
 
-3️⃣ Ego Network Construction
+## 👥 Identified User Types
+- **Echo Chamber Users** – high internal semantic alignment  
+- **Bridge Users** – connect structurally similar communities  
+- **Echo Breakers** – engage with semantically diverse communities  
 
-Ego-alter graphs built using NetworkX
+---
 
-Converted to iGraph format for efficient community detection
+## 📂 Datasets
 
-4️⃣ Community Detection
+### Facebook Ego Networks
+- Undirected graphs (mutual connections)  
+- Node features from `.feat` and `.egofeat` files  
+- Circles used as community indicators  
 
-Leiden algorithm applied on undirected graph representations
+### Twitter Ego Networks
+- Directed ego → alter relationships (ego follows alters)  
+- Directionality models **information exposure**, not influence  
+- Community detection performed on undirected projections  
 
-Identifies structural communities within ego networks
+⚠️ **Important:**  
+Datasets are **not merged**.  
+The **same framework** is applied **independently** to each dataset.
 
-5️⃣ Community Centroid Embeddings
+---
 
-SBERT embeddings averaged per community
-
-Represents the collective semantic profile of each community
-
-6️⃣ Escape Potential (Echo Breaker Score)
-
-Measures ego’s semantic similarity to external communities
-
-Quantifies real exposure to diverse viewpoints
-
-7️⃣ Normalization & Outlier Handling
-
-Z-score normalization using StandardScaler
-
-Optional IQR filtering for robustness
-
-8️⃣ Behavioral Clustering
-
-KMeans clustering used as the primary clustering method
-
-PCA applied for visualization
-
-Silhouette score used for validation
-
-📊 Behavioral Metrics
-
-Ego–Alter Similarity
-
-Number of Communities
-
-Primary Community Size
-
-Inter-Community Semantic Similarity
-
-Escape Potential (Echo Breaker Score)
-
-🧪 Algorithm Comparison
-
-DBSCAN was evaluated as an alternative clustering method
-
-It labeled most egos as noise and formed a single dominant cluster
-
-KMeans was selected due to:
-
-Stable cluster formation
-
-Clear interpretability
-
-Better alignment with behavioral analysis goals
-
-👥 Identified User Types
-
-Echo Chamber Users – high internal semantic alignment
-
-Bridge Users – connect structurally similar communities
-
-Echo Breakers – engage with semantically diverse communities
-
-📂 Datasets
-Facebook Ego Networks
-
-Undirected graphs (mutual connections)
-
-Node features from .feat and .egofeat files
-
-Circles used as community indicators
-
-Twitter Ego Networks
-
-Directed ego → alter relationships (ego follows alters)
-
-Directionality models information exposure, not influence
-
-Community detection performed on undirected projections
-
-⚠️ Important:
-Datasets are not merged.
-The same framework is applied independently to each dataset.
-
-🛠 Tech Stack
-
-Python
-
-Sentence-BERT (SBERT)
-
-NetworkX, iGraph
-
-Scikit-learn
-
-NumPy, Pandas
-
-Matplotlib
-
-📁 Project Structure
-.
+## 🛠 Tech Stack
+- Python  
+- Sentence-BERT (SBERT)  
+- NetworkX, iGraph  
+- Scikit-learn  
+- NumPy, Pandas  
+- Matplotlib  
+
+---
+
+## 📁 Project Structure
 ├── Facebook_Analysis.ipynb
 ├── Twitter_Analysis.ipynb
 ├── Documentation.pdf
 ├── README.md
+## 👤 Author
+**Sivaganga KM**  
+B.Tech Computer Science  
